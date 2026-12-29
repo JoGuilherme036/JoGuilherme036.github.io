@@ -1691,11 +1691,11 @@ body::after{
 
   /* Títulos revelam por máscara, como um wipe, em vez de simples fade */
   .js .head h2,.js .head--solo h2{
-    clip-path:inset(0 100% 0 0);
+    clip-path:inset(0 100% -.2em 0);
     opacity:.001;
     transition:clip-path 1.05s var(--ease-out),opacity .5s ease-out;
   }
-  .rv.seen h2,.head.seen h2{clip-path:inset(0 0 0 0);opacity:1}
+  .rv.seen h2,.head.seen h2{clip-path:inset(0 0 -.2em 0);opacity:1}
   .rv.seen h2{transition-delay:.06s}
 
   /* O traço da etiqueta cresce junto */
@@ -2797,4 +2797,187 @@ html{scroll-padding-top:calc(var(--nav-h) + var(--safe-top) + 24px)}
   /* trava só cada cartão; grupos grandes inteiros deixavam folhas quase vazias */
   .brands,.svcs,.metrics,.figs,.plans,.goals,.systems,.road{break-inside:auto !important}
   .print-cv .band--profile .pillars{display:none !important}
+}
+
+/* ==========================================================================
+   54. Projetos no ar, formação e dados do currículo
+   (ver specs/006-projetos-e-curriculo/spec.md)
+   Sem JavaScript os projetos aparecem um abaixo do outro. Com ele, em telas
+   acima de 720 px, viram um palco com abas; no celular, um carrossel.
+   ========================================================================== */
+#projetos{background:var(--ink-1)}
+.works{display:grid;gap:clamp(34px,4vw,56px)}
+.work{
+  position:relative;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);
+  gap:clamp(26px,3.6vw,54px);align-items:center;
+}
+.work__stage{
+  position:relative;padding:clamp(20px,2.6vw,38px) clamp(20px,2.6vw,38px) clamp(34px,4vw,58px);
+  border:1px solid var(--rule);border-radius:var(--r-xl);overflow:hidden;
+  background:
+    radial-gradient(90% 80% at 78% 100%,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%),
+    linear-gradient(160deg,var(--ink-3),var(--ink));
+}
+.work__web{
+  position:relative;width:93%;border-radius:12px;overflow:hidden;background:var(--ink-3);
+  box-shadow:0 30px 60px -26px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12);
+}
+.work__web img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.work__bar{display:flex;align-items:center;gap:6px;height:30px;padding-inline:12px;background:#1d1d24}
+.work__bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}
+.work__bar em{
+  flex:1;margin-inline:8px 46px;padding:3px 10px;border-radius:6px;background:rgba(255,255,255,.07);
+  font-style:normal;font-family:var(--mono);font-size:var(--fs-micro);text-align:center;color:var(--fg-dim);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.work__cel{
+  position:absolute;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,26px);width:clamp(96px,20%,150px);
+  padding:5px;border-radius:22px;background:#050506;
+  box-shadow:0 26px 50px -16px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.2);
+}
+.work__cel img{width:100%;border-radius:17px}
+.work__body{display:grid;gap:16px;justify-items:start}
+.work__top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-family:var(--mono);font-size:var(--fs-micro);letter-spacing:.09em;text-transform:uppercase}
+.work__live{display:inline-flex;align-items:center;gap:7px;color:var(--mint)}
+.work__live i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(56,211,159,.18)}
+.work__kind{color:var(--fg-dim)}
+.work h3{font-size:clamp(1.7rem,2.7vw,2.4rem);letter-spacing:-.035em}
+.work__body > p{font-size:.95rem;line-height:1.65;color:var(--fg-dim)}
+.work__feat{width:100%;border-top:1px solid var(--rule)}
+.work__feat li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:.86rem;line-height:1.5;color:var(--fg)}
+.work__feat svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--c)}
+.work__tech{display:flex;flex-wrap:wrap;gap:6px}
+.work__tech span{font-family:var(--mono);font-size:var(--fs-micro);padding:4px 10px;border:1px solid var(--rule-2);border-radius:var(--r-pill);color:var(--fg-dim)}
+.works__git{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;align-items:center;margin-top:clamp(26px,3vw,40px);padding-top:14px;border-top:1px solid var(--rule);font-size:.88rem;color:var(--fg-dim)}
+.works__git a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--blue-hi)}
+.works__git a:hover{color:var(--fg)}
+
+.works__tabs{display:none}
+@media screen and (min-width:721px){
+  .works__tabs{
+    position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    margin-bottom:26px;border-bottom:1px solid var(--rule-2);
+  }
+  .works__tabs button{display:grid;gap:5px;padding:14px 16px 16px 0;text-align:left;color:var(--fg-faint);transition:color .3s}
+  .works__tabs b{font-family:var(--display);font-weight:800;font-stretch:112%;font-size:clamp(.98rem,1.4vw,1.2rem);letter-spacing:-.02em;line-height:1.1}
+  .works__tabs small{font-size:.78rem}
+  .works__tabs button:hover{color:var(--fg-dim)}
+  .works__tabs button[aria-selected="true"]{color:var(--fg)}
+  .works__ind{
+    position:absolute;left:0;bottom:-1px;width:25%;height:3px;border-radius:3px;background:var(--c,var(--blue));
+    transform:translateX(calc(var(--i,0) * 100%));transition:transform .6s var(--ease-out),background .5s;
+  }
+  .works.is-stage > .work{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+  .works.is-stage > .work.on{visibility:visible;opacity:1}
+}
+@media screen and (min-width:721px) and (prefers-reduced-motion:no-preference){
+  .is-stage .on .work__web{animation:workWeb .85s var(--ease-out) both}
+  .is-stage .on .work__cel{animation:workCel .9s var(--ease-out) .14s both}
+  .is-stage .on .work__body > *{animation:riseIn .6s var(--ease-out) both}
+  .is-stage .on .work__body > :nth-child(2){animation-delay:.05s}
+  .is-stage .on .work__body > :nth-child(3){animation-delay:.1s}
+  .is-stage .on .work__body > :nth-child(4){animation-delay:.15s}
+  .is-stage .on .work__body > :nth-child(5){animation-delay:.2s}
+  .is-stage .on .work__body > :nth-child(6){animation-delay:.25s}
+  @keyframes workWeb{from{opacity:0;transform:translateY(44px) scale(.96)}}
+  @keyframes workCel{from{opacity:0;transform:translate(26px,60px) rotate(5deg)}}
+}
+@media (max-width:980px) and (min-width:721px){
+  .work{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .works{
+    display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin-inline:calc(var(--gutter) * -1);padding:2px var(--gutter) 8px;
+  }
+  .works::-webkit-scrollbar{display:none}
+  .work{
+    flex:0 0 min(86vw,360px);scroll-snap-align:center;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:0;
+    border:1px solid var(--rule);border-radius:22px;overflow:hidden;background:var(--ink);align-items:stretch;
+  }
+  .work__stage{border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:18px 18px 42px}
+  .work__cel{width:27%;right:16px;bottom:14px;padding:4px;border-radius:16px}
+  .work__cel img{border-radius:12px}
+  .work__body{padding:20px 18px;gap:14px;align-content:start;grid-template-rows:repeat(5,auto) 1fr}
+  .work__go{width:100%;align-self:end}
+}
+
+/* sete links no menu: em telas médias a busca vira só o ícone */
+@media (max-width:1240px) and (min-width:981px){
+  .cmdk-btn{width:40px;padding:0;justify-content:center}
+  .cmdk-btn span{display:none}
+  .cmdk-btn kbd{display:none}
+  .nav__in{gap:12px}
+  .nav__links a{padding-inline:8px}
+}
+@media (max-width:1080px) and (min-width:981px){
+  /* compartilhar continua na busca rápida ("Copiar link do portfólio") */
+  .nav__acts .icon-btn{display:none}
+}
+
+/* Outros clientes atendidos */
+.clients{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 22px;margin-top:clamp(22px,2.6vw,34px)}
+.clients b{font-size:.88rem;font-weight:600;color:var(--fg)}
+.clients ul{display:flex;flex-wrap:wrap;gap:6px 20px}
+.clients li{font-size:.88rem;color:var(--fg-dim)}
+.clients li + li::before{content:"";display:inline-block;width:5px;height:5px;margin-right:20px;border-radius:1px;background:var(--blue);vertical-align:middle}
+
+/* Trajetória: entregas de cada experiência */
+.road__list{display:grid;gap:7px;margin-top:12px;max-width:66ch}
+.road__list li{display:flex;gap:10px;font-size:.88rem;line-height:1.55;color:var(--on-paper)}
+.road__list li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:1px;background:var(--blue-deep)}
+
+/* Laboratório: projetos em andamento, em linha com os sistemas */
+.lab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);margin-top:clamp(24px,3vw,36px)}
+.lab li{display:grid;gap:6px;align-content:start;padding-top:16px;border-top:2px solid var(--on-paper)}
+.lab small{font-size:.8rem;color:var(--blue-deep);font-weight:600}
+.lab b{font-family:var(--display);font-weight:800;font-stretch:112%;font-size:1.12rem;letter-spacing:-.02em}
+.lab span{font-size:.86rem;line-height:1.55;color:var(--on-paper-dim)}
+
+/* Formação e competências */
+.skills{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3vw,42px) clamp(24px,3vw,44px);
+  margin-top:clamp(24px,3vw,36px);
+}
+.skill h3{padding-bottom:12px;border-bottom:1px solid var(--rule-ink-2);font-size:1.02rem;letter-spacing:-.02em;color:var(--on-paper)}
+.skill ul{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.skill li{padding:6px 12px;border-radius:var(--r-pill);background:var(--paper-2);font-size:.82rem;line-height:1.3;color:var(--on-paper)}
+.skill--edu p{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:12px 0 0;font-size:.88rem;color:var(--on-paper-dim)}
+.skill--edu p b{color:var(--on-paper);font-weight:600}
+.skill--edu p span:first-of-type:nth-last-child(2){flex-basis:100%}
+.skill--edu em{font-style:normal;font-family:var(--mono);font-size:.74rem;font-weight:600;color:var(--blue-deep)}
+.skill--edu h3 + p ~ h3{margin-top:22px}
+@media (max-width:980px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){
+  .lab{grid-template-columns:minmax(0,1fr)}
+  .clients{display:grid;gap:12px}
+  .clients ul{gap:8px}
+  .clients li{padding:7px 13px;border:1px solid var(--rule-2);border-radius:var(--r-pill);font-size:.82rem}
+  .clients li + li::before{display:none}
+  .skills{
+    display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin-inline:calc(var(--gutter) * -1);padding:2px var(--gutter) 8px;
+  }
+  .skills::-webkit-scrollbar{display:none}
+  .skill{flex:0 0 min(80vw,320px);scroll-snap-align:center;padding:20px 18px;border:1px solid var(--rule-ink-2);border-radius:22px}
+}
+
+/* Impressão: os projetos viram uma lista com endereço, e o currículo leva formação e competências */
+@media print{
+  .works__tabs,.work__stage,.work__tech{display:none !important}
+  .works{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important;margin:0 !important;padding:0 !important;overflow:visible !important}
+  .work{display:block;break-inside:avoid;padding:14px;border:1px solid #d6d3cc !important;border-radius:12px;background:#fff !important}
+  .work__body{padding:0;gap:8px;display:block}
+  .work__body > *{margin-bottom:6px}
+  .work h3{font-size:1.1rem}
+  .work__live,.work__kind,.work__body > p,.work__feat li,.clients li,.clients b{color:#3d3d45 !important}
+  .work__feat{border:0}.work__feat li{padding:2px 0;border:0;font-size:.78rem}
+  .work .work__go{display:inline !important;padding:0;border:0;background:none !important;color:#0b3ba8 !important;font-size:0;white-space:normal}
+  .work .work__go span{display:none}
+  .work .work__go::after{content:attr(href) !important;font-family:var(--mono);font-size:.7rem;color:#0b3ba8 !important}
+  .skills{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:14px !important;margin:16px 0 0 !important;padding:0 !important;overflow:visible !important}
+  .lab{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  .skill{padding:0;border:0}
+  .skill,.lab li{break-inside:avoid}
+  .skill li{padding:2px 7px;border:1px solid #d6d3cc;background:#fff !important;font-size:.72rem}
 }

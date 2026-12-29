@@ -238,7 +238,7 @@
   /* ---------- 6. Carrosséis: o cartão do centro em foco -------------------- */
   safe(() => {
     if (calm) return;
-    [".brands", ".band--profile .pillars", ".systems", ".plans"].forEach((sel) => {
+    [".brands", ".works", ".band--profile .pillars", ".systems", ".skills", ".plans"].forEach((sel) => {
       const box = $(sel);
       if (!box) return;
       const items = Array.from(box.children);

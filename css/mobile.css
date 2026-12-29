@@ -122,7 +122,6 @@ main > .band:not(#numeros){padding-top:calc(var(--band) + 6px)}
   font-size:1.02rem;line-height:1.1;letter-spacing:-.02em;
   transition:border-color .3s,background .3s,scale .2s var(--ease-out);
 }
-.sheet__grid a:last-child{grid-column:1 / -1;min-height:60px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}
 .sheet__grid a em{font-size:10.4px;color:var(--fg-faint)}
 .sheet__grid a.on{
   border-color:rgba(79,141,255,.7);
@@ -548,7 +547,7 @@ main > .band:not(#numeros){padding-top:calc(var(--band) + 6px)}
 @keyframes mRip{to{transform:scale(var(--s,30));opacity:0}}
 
 /* cartões dos carrosséis: o do centro em foco, os vizinhos recuam */
-.brands > *,.band--profile .pillars > *,.systems > *,.plans > *{
+.brands > *,.works > *,.band--profile .pillars > *,.systems > *,.skills > *,.plans > *{
   scale:calc(1 - var(--d,0) * .06);
   filter:brightness(calc(1 - var(--d,0) * .32));
 }

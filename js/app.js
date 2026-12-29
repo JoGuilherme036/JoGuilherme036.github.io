@@ -908,12 +908,61 @@
   $$("[data-cv]").forEach((b) => on(b, "click", printCV));
   $$("[data-vcf]").forEach((a) => on(a, "click", () => toast("Abrindo o cartão de contato…")));
 
+  /* ---------- 15a. Projetos no ar: palco com abas (computador e tablet) --- */
+  (() => {
+    const box = $("#works");
+    const works = box ? Array.from(box.children) : [];
+    if (works.length < 2) return;
+    const tabs = document.createElement("div");
+    tabs.className = "works__tabs";
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", "Projetos no ar");
+    const btns = works.map((w, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.id = `tab-${w.id}`;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-controls", w.id);
+      b.innerHTML = `<b>${w.dataset.tab}</b><small>${w.dataset.kind}</small>`;
+      b.addEventListener("click", () => pick(i));
+      tabs.appendChild(b);
+      return b;
+    });
+    const ind = document.createElement("span");
+    ind.className = "works__ind";
+    ind.setAttribute("aria-hidden", "true");
+    tabs.appendChild(ind);
+
+    function pick(i, focus) {
+      tabs.style.setProperty("--i", i);
+      tabs.style.setProperty("--c", works[i].style.getPropertyValue("--c"));
+      works.forEach((w, k) => w.classList.toggle("on", k === i));
+      btns.forEach((b, k) => {
+        b.setAttribute("aria-selected", String(k === i));
+        b.tabIndex = k === i ? 0 : -1;
+      });
+      if (focus) btns[i].focus();
+    }
+    tabs.addEventListener("keydown", (e) => {
+      const at = btns.indexOf(document.activeElement), n = btns.length;
+      const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: n - 1 }[e.key];
+      if (at < 0 || to === undefined) return;
+      e.preventDefault();
+      pick((to + n) % n, true);
+    });
+    box.before(tabs);
+    box.classList.add("is-stage");
+    pick(0);
+  })();
+
   /* ---------- 15b. Carrosséis do celular: pontos indicadores --------------- */
   const mqPhone = matchMedia("(max-width:720px)");
   [
     { el: $(".brands"), label: "marca" },
+    { el: $(".works"), label: "projeto" },
     { el: $(".pillars"), label: "pilar" },
     { el: $(".systems"), label: "sistema" },
+    { el: $(".skills"), label: "competência" },
     { el: $(".plans"), label: "pacote", start: ".plan--star" }
   ].forEach(({ el, label, start }) => {
     if (!el) return;
