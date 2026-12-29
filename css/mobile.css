@@ -26,7 +26,7 @@ html{-webkit-tap-highlight-color:transparent}
 /* ---------- 2. Faixas em folha ----------------------------------------------
    Cada capítulo sobe por cima do anterior com cantos arredondados, como
    cartões empilhados de um app. O corte fica visível na troca de cor. */
-main > .band:not(#numeros),.foot{
+main > .band:not(#resultados),.foot{
   position:relative;z-index:1;
   margin-top:calc(var(--m-r) * -1.5);
   border-radius:calc(var(--m-r) * 1.5) calc(var(--m-r) * 1.5) 0 0;
@@ -35,7 +35,7 @@ main > .band:not(#numeros),.foot{
 }
 .band--paper{border-top-color:rgba(255,255,255,.5)}
 /* o primeiro bloco depois de cada corte desconta o arredondado */
-main > .band:not(#numeros){padding-top:calc(var(--band) + 6px)}
+main > .band:not(#resultados){padding-top:calc(var(--band) + 6px)}
 
 /* ---------- 3. Cabeçalho: marca vira capítulo atual ------------------------ */
 .nav__in{position:relative}
@@ -265,24 +265,6 @@ main > .band:not(#numeros){padding-top:calc(var(--band) + 6px)}
 .ticker--brands{padding-block:14px}
 .ticker--brands .ticker__grp span{font-size:1rem;gap:18px;padding-inline:18px}
 
-/* ---------- 7. Números em bento --------------------------------------------- */
-.figs{gap:10px;border:0;background:none;overflow:visible;border-radius:0}
-.figs > div,.figs > div + div,.figs > div:nth-child(even){
-  padding:18px 16px;overflow:hidden;
-  border:1px solid var(--rule);border-radius:var(--m-r);
-  background:linear-gradient(160deg,var(--ink-2),var(--ink) 70%);
-}
-.figs > div:first-child,.figs > .fig--lead{grid-column:1 / -1}
-.figs > div:first-child b,.figs > .fig--lead b{font-size:clamp(2.6rem,13vw,3.4rem)}
-.figs > div:nth-child(2) b,.figs > div:nth-child(3) b{font-size:clamp(1.25rem,6vw,1.6rem)}
-.figs > .fig--lead{
-  border-color:rgba(56,211,159,.3);
-  background:linear-gradient(160deg,rgba(56,211,159,.12),var(--ink) 70%);
-}
-.figs span{font-size:10.4px}
-.figs > div::after{left:16px;right:16px;width:0;top:0}
-.figs > div.seen::after{width:calc(100% - 32px)}
-.figs__note{margin-top:16px;gap:8px 16px}
 
 /* ---------- 8. Case 8,4M ---------------------------------------------------- */
 .case{gap:20px}
@@ -294,7 +276,7 @@ main > .band:not(#numeros){padding-top:calc(var(--band) + 6px)}
 .metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0;border-radius:var(--m-r)}
 .metric{padding:14px 10px 13px}
 .metric b{font-size:clamp(.98rem,4.6vw,1.12rem)}
-.metric span{font-size:10.4px;letter-spacing:.04em}
+.metric span{font-size:10.4px;letter-spacing:0;hyphens:auto;overflow-wrap:anywhere}
 .note{margin-top:14px;border-radius:var(--m-r)}
 
 /* ---------- 9. Marcas em stories ---------------------------------------------- */
@@ -555,7 +537,8 @@ main > .band:not(#numeros){padding-top:calc(var(--band) + 6px)}
 /* ---------- 21. Movimento -------------------------------------------------------- */
 @media (prefers-reduced-motion:no-preference){
   /* revelação um pouco mais longa: no celular o olho percorre a coluna */
-  .js .rv{transform:translateY(26px);transition-duration:.8s}
+  .js .rv{transition-duration:.8s}
+  .js .rv:not(.seen){transform:translateY(26px)}
 
   /* topo: a foto entra, depois o título; o resto acompanha */
   .hero__flags{animation:mRise .7s var(--ease-out) .15s both}

@@ -573,26 +573,6 @@ h1,h2,h3,h4{
 /* ==========================================================================
    13. Painel de números
    ========================================================================== */
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
-.figs > div{padding:clamp(22px,3vw,34px) clamp(16px,2vw,26px);border-bottom:1px solid var(--rule);position:relative}
-.figs > div + div{border-left:1px solid var(--rule)}
-.figs > div::after{
-  content:"";position:absolute;left:0;top:-1px;width:0;height:2px;background:var(--blue);
-  transition:width .9s var(--ease-out);
-}
-.figs > div.seen::after{width:100%}
-.figs > div:nth-child(2)::after{transition-delay:.1s}
-.figs > div:nth-child(3)::after{transition-delay:.2s}
-.figs > div:nth-child(4)::after{transition-delay:.3s}
-.figs b{
-  display:block;font-family:var(--display);font-weight:800;font-stretch:118%;
-  font-size:clamp(2rem,3.9vw,3.15rem);letter-spacing:-.045em;line-height:.92;
-  font-variant-numeric:tabular-nums;color:var(--blue-hi);
-}
-.figs span{
-  display:block;margin-top:12px;font-family:var(--mono);font-size:.65rem;
-  letter-spacing:.09em;text-transform:uppercase;color:var(--fg-faint);line-height:1.55;
-}
 
 /* ==========================================================================
    15. Case 8,4M
@@ -1115,8 +1095,6 @@ h1,h2,h3,h4{
   .case__shot{max-width:400px;margin-inline:auto;width:100%}
   .about,.diag,.faq,.contact{grid-template-columns:1fr;gap:34px}
   .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .figs > div:nth-child(3){border-left:0}
   .foot__in{grid-template-columns:1fr 1fr}
   .foot__in > div:first-child{grid-column:1 / -1}
 }
@@ -1141,8 +1119,6 @@ h1,h2,h3,h4{
   .plans,.vs,.metrics,.goals,.brands,.pillars{grid-template-columns:1fr}
   .brand-card,.brand-card--wide{grid-column:span 1}
   .pillar--wide{grid-column:span 1}
-  .figs{grid-template-columns:1fr}
-  .figs > div + div{border-left:0}
   .fields{grid-template-columns:1fr}
   .step{grid-template-columns:auto 1fr;gap:16px}
   .step__tag{grid-column:2;justify-self:start;margin-top:10px}
@@ -1182,7 +1158,7 @@ h1,h2,h3,h4{
   .hero::before,.hero::after{display:none}
   .rv{opacity:1 !important;transform:none !important}
   a[href^="http"]::after{content:" (" attr(href) ")";font-family:var(--mono);font-size:.62rem;color:#6c6c78}
-  .figs,.metrics,.svcs,.plans,.goals,.brands{break-inside:avoid}
+  .metrics,.svcs,.plans,.goals,.brands{break-inside:avoid}
   .form,.diag__out,.note{border:1px solid #d6d3cc !important;background:#fff !important}
   .band[data-mark]::before{display:none}
   .plan--star{background:#fff !important;color:#111114 !important}
@@ -1519,7 +1495,7 @@ body::after{
 
   /* animação ligada à rolagem, onde o navegador suportar */
   @supports (animation-timeline: view()){
-    .figs > div,.metric,.road__item,.plan,.goal,.step{
+    .metric,.road__item,.plan,.goal,.step{
       animation:fadeUp linear both;
       animation-timeline:view();
       animation-range:entry 4% cover 26%;
@@ -1725,7 +1701,6 @@ body::after{
   .frame__note{animation:riseIn .7s var(--ease-out) 1.1s both}
 
   /* A barra azul dos números corre da esquerda, uma após a outra */
-  .figs > div.seen b{animation:countPop .6s var(--ease-out) both}
   @keyframes countPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
 
   /* Sobreposições abrem com mais suavidade */
@@ -1760,7 +1735,7 @@ body::after{
    ajuda o olho a separar uma seção da seguinte na rolagem longa
    ========================================================================== */
 #resultados,#servicos,#faq{background:var(--ink-1)}
-#numeros,#marcas,#diagnostico,#contato{background:var(--ink)}
+#marcas,#diagnostico,#contato{background:var(--ink)}
 /* cartões continuam se destacando do fundo da faixa em que estão */
 #resultados .metric{background:var(--ink-1)}
 #marcas .brand-card{background:var(--ink)}
@@ -1799,20 +1774,10 @@ body::after{
 .loaded .hero__proof div::before{width:100%}
 
 /* Leads: cor própria, porque é métrica de conversão e não de alcance */
-.hero__proof--lead b,.fig--lead b{color:var(--mint)}
-.hero__proof--lead::before,.fig--lead::after{background:var(--mint) !important}
-.fig--lead{position:relative}
+.hero__proof--lead b{color:var(--mint)}
+.hero__proof--lead::before{background:var(--mint) !important}
 
 /* Legenda que explica a diferença entre as duas métricas */
-.figs__note{
-  display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;
-  margin-top:20px;font-family:var(--mono);font-size:.62rem;
-  letter-spacing:.08em;text-transform:uppercase;color:var(--fg-faint);
-}
-.figs__note span{display:inline-flex;align-items:center;gap:8px}
-.figs__note i{width:8px;height:8px;border-radius:2px;flex:none}
-.figs__note i.v{background:var(--blue-hi)}
-.figs__note i.l{background:var(--mint)}
 
 @media (max-width:720px){
   .hero__proof div{padding-top:16px}
@@ -1940,16 +1905,16 @@ body::after{
 /* ==========================================================================
    47. Padronização de cartões — um só sistema para toda a página
    ========================================================================== */
-.brand-card,.svc,.plan,.metric,.goal,.figs > div,.pillar,
+.brand-card,.svc,.plan,.metric,.goal,.pillar,
 .form,.note,.avail,.link,.plan__note,.plans__bar,.diag__out,.ov__card,.vs__side{
   border-radius:var(--r-lg);
 }
 /* grades que usam 1px de fundo como divisória precisam recortar os filhos */
-.plans,.goals,.metrics,.figs,.pillars,.links,.dl,.vs{
+.plans,.goals,.metrics,.pillars,.links,.dl,.vs{
   border-radius:var(--r-lg);overflow:hidden;
 }
 .plans > *,.goals > *,
-.metrics > *,.figs > *,.pillars > *,.links > *,.vs > *{border-radius:0}
+.metrics > *,.pillars > *,.links > *,.vs > *{border-radius:0}
 .brand-card__shot img{border-radius:0}
 .frame__body,.mk-page,.mk-reel,.mk-ads,.readout{border-radius:var(--r-lg)}
 .portrait__frame{border-radius:var(--r-xl)}
@@ -2241,7 +2206,7 @@ select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
 .svc__n,.svc__more,.step__tag,
 .plan__lbl,.plan__badge,.plan__scope span,.diag__out small,.form__head small,.prog__top,
 .field label,.field__err,.form__legal,.hint,.foot h4,.foot__base,.ov__head small,.dl h4,
-.cmp thead th small,.figs__note,.lb__cap,.tabbar__a span,
+.cmp thead th small,.lb__cap,.tabbar__a span,
 .profile__facts b,.foot__brand span,.sheet a em,.sheet__foot{
   font-size:max(var(--fs-micro),10.4px);
 }
@@ -2655,10 +2620,6 @@ html{scroll-padding-top:calc(var(--nav-h) + var(--safe-top) + 24px)}
   .hero__proof b{font-size:clamp(1.45rem,7vw,1.9rem)}
 
   /* Números e métricas em duas colunas */
-  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .figs > div{padding:18px 14px}
-  .figs > div:nth-child(even){border-left:1px solid var(--rule)}
-  .figs b{font-size:clamp(1.2rem,5.4vw,1.7rem)}
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
   .metric{padding:16px}
   .metric b{font-size:1.2rem}
@@ -2756,21 +2717,21 @@ html{scroll-padding-top:calc(var(--nav-h) + var(--safe-top) + 24px)}
    ação: a barra de ações e o atalho de teclado precisam sair explicitamente. */
 @media print{
   .tabbar,.m-ui,.skip,.btn,.plan__rec,.cmdk-btn,.fx-cur,.ov,.lb{display:none !important}
-  body,.band,.hero,.foot,#numeros,#resultados,#marcas,#sobre,#servicos,#faq,#diagnostico,#contato,
-  .metric,.figs > div,.brand-card,.svc,.svc__body,.links,.link,.pillar,.pillar--wide,.plan,.plan--star,
+  body,.band,.hero,.foot,#resultados,#marcas,#sobre,#servicos,#faq,#diagnostico,#contato,
+  .metric,.brand-card,.svc,.svc__body,.links,.link,.pillar,.pillar--wide,.plan,.plan--star,
   .goal,.road__item,.faq__item,.form,.readout,.avail,.note,.diag__out,.case__shot,.dl > div,.vs__side,.step,
   .portrait__card,.frame__stat,.frame__role{
     background:#fff !important;color:#111114 !important;box-shadow:none !important;
   }
-  .brand-card,.svc,.metric,.figs > div,.link,.links,.goal,.pillar,.plan,.form,.readout,.metrics,.figs,.pillars{border-color:#d6d3cc !important}
+  .brand-card,.svc,.metric,.link,.links,.goal,.pillar,.plan,.form,.readout,.metrics,.pillars{border-color:#d6d3cc !important}
   .readout *,.frame__stat *,.frame__role *,.portrait__card *{color:#111114 !important}
   .readout::before,.band--profile::after,.hero::before,.hero::after,.svc__art::after,
   .plan--star::after,.form::after{display:none !important}
   .slug i{background:none !important;color:#0b3ba8 !important;border:1px solid #0b3ba8}
   .plan__badge{background:none !important;color:#c8390b !important;border:1px solid #c8390b}
   .mark{color:#0b3ba8 !important}
-  .figs b,.hero__proof b,.metric b{color:#0b3ba8 !important}
-  .fig--lead b,.hero__proof--lead b{color:#11795a !important}
+  .hero__proof b,.metric b{color:#0b3ba8 !important}
+  .hero__proof--lead b{color:#11795a !important}
   /* endereço impresso só onde ajuda: Instagram e site entregue, nunca o link longo do WhatsApp */
   a[href*="wa.me"]::after,a[href^="tel"]::after,a[href^="mailto"]::after{content:none !important}
   .brand-card,.sys,.road__item,.svc,.metric,.link{break-inside:avoid}
@@ -2795,7 +2756,7 @@ html{scroll-padding-top:calc(var(--nav-h) + var(--safe-top) + 24px)}
 }
 @media print{
   /* trava só cada cartão; grupos grandes inteiros deixavam folhas quase vazias */
-  .brands,.svcs,.metrics,.figs,.plans,.goals,.systems,.road{break-inside:auto !important}
+  .brands,.svcs,.metrics,.plans,.goals,.systems,.road{break-inside:auto !important}
   .print-cv .band--profile .pillars{display:none !important}
 }
 
@@ -2855,7 +2816,7 @@ html{scroll-padding-top:calc(var(--nav-h) + var(--safe-top) + 24px)}
 .works__tabs{display:none}
 @media screen and (min-width:721px){
   .works__tabs{
-    position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
     margin-bottom:26px;border-bottom:1px solid var(--rule-2);
   }
   .works__tabs button{display:grid;gap:5px;padding:14px 16px 16px 0;text-align:left;color:var(--fg-faint);transition:color .3s}
@@ -2864,7 +2825,7 @@ html{scroll-padding-top:calc(var(--nav-h) + var(--safe-top) + 24px)}
   .works__tabs button:hover{color:var(--fg-dim)}
   .works__tabs button[aria-selected="true"]{color:var(--fg)}
   .works__ind{
-    position:absolute;left:0;bottom:-1px;width:25%;height:3px;border-radius:3px;background:var(--c,var(--blue));
+    position:absolute;left:0;bottom:-1px;width:20%;height:3px;border-radius:3px;background:var(--c,var(--blue));
     transform:translateX(calc(var(--i,0) * 100%));transition:transform .6s var(--ease-out),background .5s;
   }
   .works.is-stage > .work{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
@@ -2898,8 +2859,8 @@ html{scroll-padding-top:calc(var(--nav-h) + var(--safe-top) + 24px)}
   .work__stage{border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:18px 18px 42px}
   .work__cel{width:27%;right:16px;bottom:14px;padding:4px;border-radius:16px}
   .work__cel img{border-radius:12px}
-  .work__body{padding:20px 18px;gap:14px;align-content:start;grid-template-rows:repeat(5,auto) 1fr}
-  .work__go{width:100%;align-self:end}
+  .work__body{padding:20px 18px;gap:14px;align-content:start}
+  .work__go{width:100%}
 }
 
 /* sete links no menu: em telas médias a busca vira só o ícone */
@@ -2980,4 +2941,52 @@ html{scroll-padding-top:calc(var(--nav-h) + var(--safe-top) + 24px)}
   .skill{padding:0;border:0}
   .skill,.lab li{break-inside:avoid}
   .skill li{padding:2px 7px;border:1px solid #d6d3cc;background:#fff !important;font-size:.72rem}
+}
+
+/* ==========================================================================
+   55. Galerias de telas e sistemas por dentro
+   (ver specs/007-estrutura-e-galerias/spec.md)
+   ========================================================================== */
+.work__zoom,.sys__shot,.shots__b{position:relative;display:block;width:100%;overflow:hidden;cursor:zoom-in}
+.work__zoom img,.sys__shot img,.shots__b img{width:100%;transition:transform .6s var(--ease-out)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.shots:not(:has(> :nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots__b{border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.16);transition:box-shadow .25s}
+.shots__b img{aspect-ratio:16/10;object-fit:cover}
+.shots__b:hover,.shots__b:focus-visible{box-shadow:0 0 0 2px var(--c,var(--blue-hi))}
+.shots__b:hover img{transform:scale(1.06)}
+.work__hint{margin-top:-6px;font-size:.8rem;color:var(--fg-dim)}
+.lb figure img{background:var(--ink-2)}
+
+.sys{cursor:auto}
+.sys__cred{margin-top:clamp(22px,2.6vw,32px);font-size:.8rem;color:var(--on-paper-dim)}
+.systems{grid-template-columns:minmax(0,1fr);gap:clamp(18px,2vw,26px)}
+.sys{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.58fr);gap:0;padding:0;border-radius:var(--r-xl)}
+.sys:hover{transform:none}
+.sys__media{padding:clamp(18px,2.2vw,30px);background:linear-gradient(150deg,#1c2748,#101524 70%);display:grid;gap:12px;align-content:center}
+.sys__shot{border-radius:12px;box-shadow:0 26px 50px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.14)}
+.sys__shot img{aspect-ratio:16/10;object-fit:cover}
+.sys__shot:hover img{transform:scale(1.02)}
+.sys__info{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.6vw,36px)}
+.sys__info .btn{align-self:flex-start;margin-top:6px;color:var(--fg) !important;border-color:var(--rule-2) !important}
+.sys__info .btn:hover{border-color:var(--fg) !important;background:rgba(255,255,255,.06)}
+.sys__stack{margin-top:0}
+.sys h3{font-size:clamp(1.5rem,2.3vw,2rem)}
+@media (min-width:981px){
+  .sys:nth-child(even){grid-template-columns:minmax(0,.58fr) minmax(0,1.42fr)}
+  .sys:nth-child(even) .sys__media{order:2}
+}
+@media (max-width:980px){
+  .sys{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .systems > .sys{flex-basis:min(86vw,360px);grid-template-rows:auto 1fr;border-radius:22px}
+  .sys__media{padding:14px;gap:10px;align-content:start}
+  .sys__info{padding:20px 18px}
+  .sys__info .btn{width:100%;margin-top:auto}
+}
+@media print{
+  .shots,.sys__media,.work__hint,.sys__info .btn{display:none !important}
+  .sys{display:block}
+  .sys__info{padding:14px;gap:8px}
 }

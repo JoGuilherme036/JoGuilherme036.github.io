@@ -245,7 +245,6 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     $$(".rv").forEach((el) => io.observe(el));
-    $$(".figs > div").forEach((el) => io.observe(el));
     $$(".head").forEach((el) => io.observe(el));
   } else {
     $$(".rv").forEach((el) => el.classList.add("seen"));
@@ -350,27 +349,33 @@
   });
 
   /* ---------- 7. Lightbox das marcas ------------------------------------- */
-  // Galeria: as cinco marcas viram uma sequência navegável
+  // Galeria: as marcas formam uma sequência; cada projeto ou sistema ([data-gal]) tem a sua
   const lb = $("#lb"), lbImg = $("#lbImg"), lbCap = $("#lbCap"), lbCount = $("#lbCount");
   const shots = $$("[data-zoom]");
+  let set = shots;
   let lbAt = 0;
 
   const showShot = (i, dir = 0) => {
-    if (!shots.length) return;
-    lbAt = (i + shots.length) % shots.length;
-    const btn = shots[lbAt];
+    if (!set.length) return;
+    lbAt = (i + set.length) % set.length;
+    const btn = set[lbAt];
     // usa a própria imagem do cartão quando não há caminho separado
     lbImg.src = btn.dataset.zoom || btn.querySelector("img").src;
     lbImg.alt = btn.dataset.zoomCap || "";
     lbCap.textContent = btn.dataset.zoomCap || "";
-    if (lbCount) lbCount.textContent = shots.length > 1 ? `${lbAt + 1} / ${shots.length}` : "";
+    if (lbCount) lbCount.textContent = set.length > 1 ? `${lbAt + 1} / ${set.length}` : "";
     if (dir && !calm && lbImg.animate) {
       lbImg.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: "none" }],
                     { duration: 320, easing: "cubic-bezier(.22,1,.36,1)" });
     }
   };
 
-  shots.forEach((btn, i) => btn.addEventListener("click", () => { showShot(i); openOv(lb); }));
+  shots.forEach((btn) => btn.addEventListener("click", () => {
+    const gal = btn.closest("[data-gal]");
+    set = shots.filter((s) => s.closest("[data-gal]") === gal);
+    showShot(set.indexOf(btn));
+    openOv(lb);
+  }));
   on($("#lbPrev"), "click", () => showShot(lbAt - 1, -1));
   on($("#lbNext"), "click", () => showShot(lbAt + 1, 1));
   addEventListener("keydown", (e) => {

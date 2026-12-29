@@ -45,7 +45,7 @@
 
   /* ---------- 1. Brilho que segue o ponteiro nos cartões ----------------- */
   safe(() => {
-    const SEL = ".svc,.brand-card,.plan,.metric,.pillar,.goal,.sys,.figs > div";
+    const SEL = ".svc,.brand-card,.plan,.metric,.pillar,.goal,.sys";
     $$(SEL).forEach((c) => {
       c.classList.add("fx-card");
       const g = document.createElement("i");
